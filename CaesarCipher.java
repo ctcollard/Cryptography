@@ -13,7 +13,7 @@ public class CaesarCipher {
 
             for (int letter = 0; letter < message.length(); letter++) {
                 
-                if (65 <= message.length() <= 122) {
+                if (65 <= message.charAt(letter) && message.charAt(letter)<= 122) {
                     if (Character.isLowerCase(message.charAt(letter))) {
                     decoded += (char) ((message.charAt(letter) + shift)%26 + 'a');
                 }
