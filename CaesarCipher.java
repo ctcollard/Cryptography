@@ -6,7 +6,7 @@ public class CaesarCipher {
 
    
     public void decode() {
-         Scanner input = new Scanner(System.in);
+        Scanner input = new Scanner(System.in);
         String message = input.nextLine();
         for (int shift = 1; shift < 26; shift++) {
             String decoded = " ";
