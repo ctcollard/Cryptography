@@ -1,6 +1,6 @@
 package Cryptography;
 
-import java.util.Arrays;
+
 import java.util.Scanner;
 
 public class BlockCipher {
@@ -9,16 +9,14 @@ public class BlockCipher {
         String userMessage;
         Scanner input = new Scanner(System.in);
         userMessage = input.nextLine();
-        //String[] blockedMessage = splitString(userMessage, '~');
-        //int[] myKey = {1, 4, 3, 2};
         String[] blockedMessage = splitString(userMessage, '~');
-        //original order, in blocks
-        System.out.println(Arrays.toString(blockedMessage));
-        
+        System.out.println(noTilde(String.join("",blockedMessage), '~'));
+
     }
 
     public static String[] splitString(String message, char pad) {
         int size = 4;
+        //I made the key 0321 instead of 1432 because it has the same effect of switching the second and last elements and it allowed me to have the elements represent the indices.
         int[] myKey = {0, 3, 2, 1};
         int numBlocks = (message.length() + size - 1) / size;
         String[] blocks = new String[numBlocks];
@@ -37,6 +35,7 @@ public class BlockCipher {
             }
             swipSwap(block, myKey);
             blocks[i] = new String(block);
+            //I decided to just brute force reset the key for each turn through the for loop to avoid errors.
             myKey[0] = 0;
             myKey[1] = 3;
             myKey[2] = 2;
@@ -61,6 +60,14 @@ public class BlockCipher {
                 index[b] = b;
             }
         }
+    }
+
+    public static String noTilde(String text, char pad) {
+        int end = text.length();
+        while (end > 0 && text.charAt(end - 1) == pad) {
+            end--;
+        }
+        return text.substring(0, end);
     }
 
 }
